@@ -38,7 +38,7 @@ Previews render the current Liquid templates with seven affected lines, multiple
 - **half_vertical.liquid**: Up to seven affected lines in a single column.
 - **quadrant.liquid**: The two highest-priority affected lines plus the remaining-line count.
 
-Each layout owns its markup and uses Framework 3.3.1 responsive clamps, overflow handling and palette-aware color utilities. The same markup renders in grayscale, on the black/white/red/yellow BWRY palette, and at TRMNL X landscape or portrait sizes.
+Each layout owns its markup and uses Framework 3.4.7 responsive clamps, overflow handling and palette-aware color utilities. The same markup renders in grayscale, on the black/white/red/yellow BWRY palette, and at TRMNL X landscape or portrait sizes.
 
 The full layout keeps normal card spacing through seven affected lines on OG and nine on X. Above those counts, cards share the remaining height above the QR code. Density depends on affected lines, not the number of notices.
 

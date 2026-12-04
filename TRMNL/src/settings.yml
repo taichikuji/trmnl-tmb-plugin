@@ -6,7 +6,7 @@
 ---
 description: Barcelona metro status and alerts
 strategy: polling
-framework_version: '3.3.1'
+framework_version: '3.4.7'
 no_screen_padding: 'no'
 dark_mode: 'no'
 static_data: ''
