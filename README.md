@@ -1,4 +1,4 @@
-# TMB Metro Alerts
+# TMB: Metro service status
 
 Barcelona Metro service notices on your TRMNL, with circulation disruptions shown first and a QR link to TMB's live status page. Know when things are running smoothly and when to plan another route.
 

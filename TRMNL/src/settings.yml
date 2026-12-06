@@ -4,7 +4,7 @@
 # Docs: https://help.usetrmnl.com/en/articles/10542599-importing-and-exporting-private-plugins#h_581fb988f0
 #
 ---
-description: Barcelona metro status and alerts
+description: Plan jour journey ahead with TMB
 strategy: polling
 framework_version: '3.4.7'
 no_screen_padding: 'no'
@@ -15,7 +15,7 @@ polling_url: 'https://api.tmb.cat/v1/alerts/metro/channels/WEB?app_id={{ userApp
 polling_headers: ''
 polling_body: ''
 icon: media/icon.svg
-name: TMB Metro Alerts
+name: "TMB: Metro service status"
 refresh_interval: 30
 custom_fields:
 - keyname: userAppId
