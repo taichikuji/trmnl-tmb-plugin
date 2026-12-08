@@ -35,14 +35,14 @@
 </style>
 
 {% template line_card %}
-  {% assign route = words[16] %}
+  {% assign route = copy.metro_network %}
   {% for line_string in lines_data %}
     {% assign line_parts = line_string | split: ';' %}
     {% if line_parts[0] == line_id %}{% assign route = line_parts[1] %}{% break %}{% endif %}
   {% endfor %}
   {% assign line_notice_count = 0 %}
   {% assign traffic_rank = 0 %}
-  {% assign traffic_label = words[24] %}
+  {% assign traffic_label = copy.service_disruption %}
   {% assign traffic_color = 'bg--yellow' %}
   {% assign infrastructure = false %}
   {% assign uncertain = false %}
@@ -67,11 +67,11 @@
     {% if status == 'NO_DATA' or effect_code == 'PP99' %}{% assign uncertain = true %}{% endif %}
     {% case effect_type %}
       {% when 'TRAFFIC' %}
-        {% assign rank = 1 %}{% assign label = words[24] %}
+        {% assign rank = 1 %}{% assign label = copy.service_disruption %}
         {% case effect_code %}
-          {% when 'PP1', 'NP3' %}{% assign rank = 2 %}{% assign label = words[21] %}
-          {% when 'PP5', 'PP10' %}{% assign rank = 3 %}{% assign label = words[23] %}
-          {% when 'NP1', 'NP2', 'NP9' %}{% assign rank = 3 %}{% assign label = words[26] %}
+          {% when 'PP1', 'NP3' %}{% assign rank = 2 %}{% assign label = copy.partial_service %}
+          {% when 'PP5', 'PP10' %}{% assign rank = 3 %}{% assign label = copy.service_stopped %}
+          {% when 'NP1', 'NP2', 'NP9' %}{% assign rank = 3 %}{% assign label = copy.line_stopped %}
           {% when 'PP99' %}{% assign rank = 0 %}
         {% endcase %}
         {% if status == 'NO_DATA' %}{% assign rank = 0 %}{% endif %}
@@ -97,24 +97,94 @@
     <div class="content w--min-0">
       <span class="title title--small lg:title--base tmb-line-route" data-clamp="1">{{ route | escape }}</span>
       <div class="tmb-line-status flex flex--row flex--wrap flex--center-y {% if compact %}gap--[4px]{% else %}gap--[9px] lg:gap--xsmall{% endif %}">
-        <span class="label label--small lg:label--base gap--[4px] tmb-circulation">{% if traffic_rank > 0 %}<span class="tmb-status-dot {{ traffic_color }} w--[10px] h--[10px] lg:w--[14px] lg:h--[14px] rounded--full" aria-hidden="true"></span>{{ traffic_label }}{% elsif undated %}{{ words[18] }}{% elsif uncertain %}{{ words[25] }}{% else %}<span class="tmb-status-dot bg--green w--[10px] h--[10px] lg:w--[14px] lg:h--[14px] rounded--full" aria-hidden="true"></span>{{ words[27] }}{% endif %}</span>
-        {% if traffic_rank > 0 and undated %}<span class="label label--small lg:label--base gap--[4px]">{{ words[28] }}</span>{% endif %}
-        {% if infrastructure %}<span class="label label--small lg:label--base gap--[4px]"><svg class="tmb-alert-symbol {% if compact or line_count <= 7 %}w--[15px] h--[15px]{% else %}w--[12px] h--[12px]{% endif %} lg:w--[20px] lg:h--[20px] text--orange" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2 19 18H1Z"/><path d="M10 7v5m0 2v1"/></svg> {{ words[22] }}</span>{% endif %}
-        <span class="label label--small lg:label--base gap--[4px]">{{ line_notice_count }} {% if line_notice_count == 1 %}{{ words[1] }}{% else %}{{ words[2] }}{% endif %}</span>
+        <span class="label label--small lg:label--base gap--[4px] tmb-circulation">{% if traffic_rank > 0 %}<span class="tmb-status-dot {{ traffic_color }} w--[10px] h--[10px] lg:w--[14px] lg:h--[14px] rounded--full" aria-hidden="true"></span>{{ traffic_label }}{% elsif undated %}{{ copy.dates_unavailable }}{% elsif uncertain %}{{ copy.info_unavailable }}{% else %}<span class="tmb-status-dot bg--green w--[10px] h--[10px] lg:w--[14px] lg:h--[14px] rounded--full" aria-hidden="true"></span>{{ copy.normal_service }}{% endif %}</span>
+        {% if traffic_rank > 0 and undated %}<span class="label label--small lg:label--base gap--[4px]">{{ copy.undated }}</span>{% endif %}
+        {% if infrastructure %}<span class="label label--small lg:label--base gap--[4px]"><svg class="tmb-alert-symbol {% if compact or line_count <= 7 %}w--[15px] h--[15px]{% else %}w--[12px] h--[12px]{% endif %} lg:w--[20px] lg:h--[20px] text--orange" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2 19 18H1Z"/><path d="M10 7v5m0 2v1"/></svg> {{ copy.disruption }}</span>{% endif %}
+        <span class="label label--small lg:label--base gap--[4px]">{{ line_notice_count }} {% if line_notice_count == 1 %}{{ copy.notice }}{% else %}{{ copy.notices }}{% endif %}</span>
       </div>
     </div>
   </div>
 {% endtemplate %}
 
 {% assign user_lang = trmnl.plugin_settings.custom_fields_values.userLanguage | default: "english" | downcase %}
-{% case user_lang %}
-  {% when "spanish" %}
-    {% assign words = "Líneas con incidencias|aviso|avisos|línea afectada|líneas afectadas|Sin avisos vigentes|TMB no comunica incidencias vigentes en los avisos consultados.|Datos no disponibles|No se ha podido leer la información de TMB.|Grave|Atención|Información|Desde|Hasta|más|Avisos de servicio|Red de metro|Próximas afectaciones|Fechas no disponibles|Más detalles en TMB|VIGENTE|Servicio parcial|Alteración|Servicio parado|Servicio alterado|Info no disponible|Línea parada|Servicio normal|Sin fecha" | split: "|" %}
-  {% when "catalan" %}
-    {% assign words = "Línies amb incidències|avís|avisos|línia afectada|línies afectades|Sense avisos vigents|TMB no comunica incidències vigents en els avisos consultats.|Dades no disponibles|No s’ha pogut llegir la informació de TMB.|Greu|Atenció|Informació|Des de|Fins a|més|Avisos de servei|Xarxa de metro|Properes afectacions|Dates no disponibles|Més detalls a TMB|VIGENT|Servei parcial|Alteració|Servei aturat|Servei alterat|Info no disponible|Línia aturada|Servei normal|Sense data" | split: "|" %}
-  {% else %}
-    {% assign words = "Lines with service notices|notice|notices|affected line|affected lines|No current service notices|TMB reports no current incidents in the notices checked.|Data unavailable|Could not read the service information from TMB.|Severe|Warning|Information|From|Until|more|Service notices|Metro network|Upcoming|Dates unavailable|More details on TMB|CURRENT|Partial service|Disruption|Service stopped|Service disruption|Info not available|Line stopped|Normal service|Undated" | split: "|" %}
-{% endcase %}
+{% capture translations_json %}
+{
+  "english": {
+    "affected_lines_heading": "Lines with service notices",
+    "notice": "notice",
+    "notices": "notices",
+    "no_notices": "No current service notices",
+    "no_notices_description": "TMB reports no current incidents in the notices checked.",
+    "unavailable": "Data unavailable",
+    "unavailable_description": "Could not read the service information from TMB.",
+    "more": "more",
+    "service_notices": "Service notices",
+    "metro_network": "Metro network",
+    "upcoming": "Upcoming",
+    "dates_unavailable": "Dates unavailable",
+    "details": "More details on TMB",
+    "current": "CURRENT",
+    "partial_service": "Partial service",
+    "disruption": "Disruption",
+    "service_stopped": "Service stopped",
+    "service_disruption": "Service disruption",
+    "info_unavailable": "Info not available",
+    "line_stopped": "Line stopped",
+    "normal_service": "Normal service",
+    "undated": "Undated"
+  },
+  "spanish": {
+    "affected_lines_heading": "Líneas con incidencias",
+    "notice": "aviso",
+    "notices": "avisos",
+    "no_notices": "Sin avisos vigentes",
+    "no_notices_description": "TMB no comunica incidencias vigentes en los avisos consultados.",
+    "unavailable": "Datos no disponibles",
+    "unavailable_description": "No se ha podido leer la información de TMB.",
+    "more": "más",
+    "service_notices": "Avisos de servicio",
+    "metro_network": "Red de metro",
+    "upcoming": "Próximas afectaciones",
+    "dates_unavailable": "Fechas no disponibles",
+    "details": "Más detalles en TMB",
+    "current": "VIGENTE",
+    "partial_service": "Servicio parcial",
+    "disruption": "Alteración",
+    "service_stopped": "Servicio parado",
+    "service_disruption": "Servicio alterado",
+    "info_unavailable": "Info no disponible",
+    "line_stopped": "Línea parada",
+    "normal_service": "Servicio normal",
+    "undated": "Sin fecha"
+  },
+  "catalan": {
+    "affected_lines_heading": "Línies amb incidències",
+    "notice": "avís",
+    "notices": "avisos",
+    "no_notices": "Sense avisos vigents",
+    "no_notices_description": "TMB no comunica incidències vigents en els avisos consultats.",
+    "unavailable": "Dades no disponibles",
+    "unavailable_description": "No s’ha pogut llegir la informació de TMB.",
+    "more": "més",
+    "service_notices": "Avisos de servei",
+    "metro_network": "Xarxa de metro",
+    "upcoming": "Properes afectacions",
+    "dates_unavailable": "Dates no disponibles",
+    "details": "Més detalls a TMB",
+    "current": "VIGENT",
+    "partial_service": "Servei parcial",
+    "disruption": "Alteració",
+    "service_stopped": "Servei aturat",
+    "service_disruption": "Servei alterat",
+    "info_unavailable": "Info no disponible",
+    "line_stopped": "Línia aturada",
+    "normal_service": "Servei normal",
+    "undated": "Sense data"
+  }
+}
+{% endcapture %}
+{% assign translations = translations_json | parse_json %}
+{% assign copy = translations[user_lang] | default: translations.english %}
 {% assign data_available = false %}
 {% assign alerts_json_start = data.alerts | json | slice: 0, 1 %}
 {% if alerts_json_start == '[' %}{% assign data_available = true %}{% endif %}
@@ -187,6 +257,6 @@
 {%- endcapture -%}
 {%- capture notice_summary -%}
   {%- if data_available -%}
-    {{- notice_count }} {% if notice_count == 1 %}{{ words[1] }}{% else %}{{ words[2] }}{% endif -%}
+    {{- notice_count }} {% if notice_count == 1 %}{{ copy.notice }}{% else %}{{ copy.notices }}{% endif -%}
   {%- endif -%}
 {%- endcapture -%}
