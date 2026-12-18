@@ -1,5 +1,7 @@
 # TMB: Metro service status
 
+[![TRMNL installs](https://badges.trmnl.us/badge/installs?recipe=247650)](https://trmnl.com/recipes/247650)
+
 Barcelona Metro service notices on your TRMNL, with circulation disruptions shown first and a QR link to TMB's live status page. Know when things are running smoothly and when to plan another route.
 
 <a href="https://trmnl.com/recipes/247650"><img width="150" alt="Works with TRMNL" src="https://trmnl.com/images/brand/badges/light/works-with-trmnl/trmnl-badge-works-with-light.svg" /></a>
